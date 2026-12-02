@@ -1,6 +1,3 @@
-from a1_state import State
-from a2_agent import Agent
-
 """
 Hinger Project
 Coursework 001 for: CMP-6058A Artificial Intelligence
@@ -11,6 +8,9 @@ Includes an game class for Task 3
 @date:   29/11/2026
 
 """
+
+from a1_state import State
+from a2_agent import Agent
 
 def play(state: State, agentA: Agent | None, agentB: Agent | None):
     """

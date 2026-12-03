@@ -105,17 +105,26 @@ def plot_3d_data(X_train, y_train):
     ax.legend()
     plt.show()
 
-def tester(k=3, show_plots=True):
+def tester(k=3, show_plots=False, sample_count=5):
     """
     Evaluate KNN with the configured neighbor count and optionally show plots.
     """
     knn = KNN(k=k)
     knn.fit(X_train, y_train)
-    accuracy = knn.score(X_test, y_test)
+    predictions = knn.predict(X_test)
+    accuracy = np.mean(predictions == y_test) * 100
     print(f"KNN evaluation (k={k})")
     print(f"Training samples: {len(X_train)} | Test samples: {len(X_test)}")
     print(f"Features per sample: {X_train.shape[1]}")
     print(f"Test accuracy: {accuracy:.2f}%")
+
+    sample_count = max(0, min(sample_count, len(X_test)))
+    print(f"\nExample test classifications (first {sample_count} samples):")
+    for index in range(sample_count):
+        actual = y_test[index]
+        predicted = predictions[index]
+        result = "Correct" if predicted == actual else "Incorrect"
+        print(f"Test sample {index + 1}: actual={actual}, predicted={predicted} - {result}")
 
     # k(1) = 92.57%
     # k(2) = 92.57%

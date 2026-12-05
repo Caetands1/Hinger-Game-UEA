@@ -49,7 +49,7 @@ class Agent:
         bonus = 100 if state.isHinger(row, col) else 0
         return bonus - cost
 
-    def next_move(self, state, mode: str = 'minimax') -> str | None:
+    def next_move(self, state: State, mode: str = 'minimax') -> str | None:
         '''
         Determine the next move based on the current state.\n
         Returns None when no counters remain.\n

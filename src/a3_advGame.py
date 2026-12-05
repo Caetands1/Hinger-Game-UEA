@@ -24,6 +24,7 @@ from a1_state import State
 from a2_agent import Agent
 
 import mediapipe as mp
+import cv2
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TASK7_FOLDER = PROJECT_ROOT / "Task 7"
@@ -169,8 +170,37 @@ class HandSignRecogniser:
                 print(f"Could not recognise a move: {error}")
 
     def capture_camera_frame(self):
-        # Placeholder for camera frame capture logic
-        raise NotImplementedError("Camera capture is not implemented.")
+        """Capture a single frame from the default camera and return its predicted A-Z move."""
+        # Open the default camera (index 0) using OpenCV
+        camera = cv2.VideoCapture(0)
+        if not camera.isOpened():
+            camera.release()
+            raise RuntimeError("Could not open the default camera.")
+
+        print("Camera open: press RETURN to capture, or Q to cancel.")
+        try:
+            while True:
+                # Capture a frame from the camera
+                success, frame = camera.read()
+                if not success:
+                    raise RuntimeError("Could not read a frame from the camera.")
+
+                # Display the captured frame in a window
+                cv2.imshow("ASL hand capture", frame)
+                key = cv2.waitKey(1) & 0xFF
+                if key in (ord('\r'), ord('\n')): # RETURN key
+                    # convert the BGR frame from OpenCV to RGB for MediaPipe
+                    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                    image = mp.Image(
+                        image_format=mp.ImageFormat.SRGB,
+                        data=rgb_frame,
+                    )
+                    return self.predict_image(image)
+                if key == ord("q"):
+                    return "Z"
+        finally:
+            camera.release()
+            cv2.destroyAllWindows()
 
 def play(state: State, agentA: Agent | None, agentB: Agent | None,
          recogniser: HandSignRecogniser | None = None):

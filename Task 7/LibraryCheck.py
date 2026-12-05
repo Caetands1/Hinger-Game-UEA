@@ -1,6 +1,6 @@
 """
 Hinger Project
-Coursework 001 for: CMP-5058A Artificial Intelligence
+Coursework 001 for: CMP-6058A Artificial Intelligence
 
 Task 7 - Custom k-NN classifier
 

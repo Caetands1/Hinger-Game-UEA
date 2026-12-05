@@ -76,12 +76,101 @@ class HandSignRecogniser:
         )
 
     def close(self):
-        """Release the MediaPipe task after gameplay ends."""
+        """Free the MediaPipe task after gameplay ends."""
         self.detector.close()
+
+    def predict_image(self, image):
+        """Predict the ASL letter from a single image."""
+        result = self.detector.detect(image)
+        if not result.hand_landmarks:
+            raise ValueError("No hand was detected. Try again with the hand in view.")
+
+        features = self.prepare_features(result.hand_landmarks[0])
+        return predict(
+            self.training_data,
+            features,
+            k=self.k,
+            distance_function=self.distance_function,
+        )
+
+    def prepare_features(self, hand_landmarks):
+        """Apply the same wrist-centreing and size-normalision as in feature_engineering.py"""
+        # The wrist is the first landmark (index 0), 
+        # and the fingertips are landmarks 4, 8, 12, 16, and 20.
+        wrist = hand_landmarks[0]
+
+        # position normalisation:
+        # subtract the wrist position from every point so the wrist becomes zero
+        coordinates = [
+            [point.x - wrist.x, point.y - wrist.y, point.z - wrist.z]
+            for point in hand_landmarks
+        ]
+
+        # size normalisation:
+        # measure the distance from the wrist to the base of the middle finger
+        # this helps reduce differences caused by hands being closer to the camera
+        hand_size = (coordinates[9][0] ** 2 + coordinates[9][1] ** 2) ** 0.5 # ** 0.5 = sqrt()
+
+        # do not divide by zero or an invalid hand measurement
+        if hand_size <= 1e-6:
+            raise ValueError("Detected hand has an invalid size measurement.")
+
+        # divide all coordinates by the same hand size for each photograph
+        coordinates = [
+            [coordinate / hand_size for coordinate in point]
+            for point in coordinates
+        ]
+        values = {
+            f"{axis}{index}": coordinates[index][axis_index]
+            for index in range(1, 21)
+            for axis_index, axis in enumerate("xyz")
+        }
+        # feature engineering:
+        # add five distances from the wrist to each fingertip
+        # the wrist is now (0, 0), so we use the fingertip x and y values
+        fingertips = {
+            "distance_thumb": 4,
+            "distance_index": 8,
+            "distance_middle": 12,
+            "distance_ring": 16,
+            "distance_pinky": 20,
+        }
+
+        for feature_name, landmark_index in fingertips.items():
+            x, y = coordinates[landmark_index][:2]
+            # calculate the Euclidean distance from the wrist (0, 0) to the fingertip
+            values[feature_name] = (x * x + y * y) ** 0.5 # ** 0.5 = sqrt()
+
+        try:
+            return [values[name] for name in self.feature_names]
+        except KeyError as error:
+            raise ValueError(f"Unsupported model feature: {error.args[0]}") from error
 
     def get_move(self):
         """Capture an image or camera frame and return its predicted A-Z move."""
-        raise NotImplementedError("get_move() method is not implemented yet.")
+        while True:
+            source = input("Hand input: [I]mage file, [C]amera, or [Q]uit: ").strip().upper()
+            try:
+                if source == "Q":
+                    return "Z"
+                if source == "I":
+                    filename = input("Image filename: ").strip()
+                    image = mp.Image.create_from_file(str(Path(filename).expanduser()))
+                    move = self.predict_image(image)
+                elif source == "C":
+                    move = self.capture_camera_frame()
+                else:
+                    print("Choose I, C, or Q.")
+                    continue
+
+                print(f"Recognised ASL letter: {move}")
+                return move
+            except (OSError, RuntimeError, ValueError) as error:
+                print(f"Could not recognise a move: {error}")
+
+    def capture_camera_frame(self):
+        # Placeholder for camera frame capture logic
+        raise NotImplementedError("Camera capture is not implemented.")
 
 def play(state: State, agentA: Agent | None, agentB: Agent | None,
          recogniser: HandSignRecogniser | None = None):

@@ -86,7 +86,7 @@ class Agent:
             if mode == 'minimax':
                 score = reward + self.minimax(new_state, False, depth - 1)
             elif mode == 'alphabeta':
-                raise NotImplementedError("Alphabeta mode is not implemented yet.")
+                score = reward + self.alphabeta(new_state, False, alpha, beta, depth - 1)
             elif mode == 'mcts':
                 raise NotImplementedError("MCTS mode is not implemented yet.")
             else:
@@ -135,7 +135,46 @@ class Agent:
         return best_value
 
     def alphabeta(self, state: State, is_maximizing: bool = True, alpha: float = float('-inf'), beta: float = float('inf'), depth: int | None = None) -> float:
-        raise NotImplementedError("Alphabeta algorithm not implemented yet.")
+        '''Return the alpha-beta value of the current player's position.'''
+
+        if depth is None:
+            depth = self.max_depth
+
+        if depth <= 0 or state.is_terminal():
+            return 0
+
+        best_value = float('-inf') if is_maximizing else float('inf')
+        moves = self.legal_moves(state)
+        moves.sort(
+            key=lambda move: self.evaluate_move(state, move),
+            reverse=is_maximizing
+        )
+
+        for move in moves:
+            # Calculate immediate reward (bonus - cost)
+            reward = self.evaluate_move(state, move)
+
+            # Create a new state to pass without modifying the original
+            new_state = state.clone()
+            new_state.move(move)
+
+            # Evaluate the opponent's position
+            future_value = self.alphabeta(new_state, not is_maximizing, alpha, beta, depth - 1)
+
+            # Include the reward from the current move
+            if is_maximizing:
+                value = reward + future_value
+                best_value = max(best_value, value)
+                alpha = max(alpha, best_value)
+                if beta <= alpha:
+                    break  # Beta cut-off
+            else:
+                value = -reward + future_value
+                best_value = min(best_value, value)
+                beta = min(beta, best_value)
+                if beta <= alpha:
+                    break  # Alpha cut-off
+        return best_value
 
 
 def tester():
@@ -162,14 +201,31 @@ def tester():
         assert minimax_next_move in agent.legal_moves(state)
         assert state.grid == original_grid
         print("Minimax move:", minimax_next_move)
+        print("Minimax evaluation:", agent.evaluate_move(state, minimax_next_move))
 
         #move_alphabeta = agent.next_move(state, "alphabeta") test
-        """
         alphabeta_next_move = agent.next_move(state, "alphabeta")
         assert alphabeta_next_move in agent.legal_moves(state)
         assert state.grid == original_grid
         print("Alpha-beta move:", alphabeta_next_move)
-        """
+        print("Alpha-beta evaluation:", agent.evaluate_move(state, alphabeta_next_move))
+
+        assert minimax_next_move == alphabeta_next_move
+        assert agent.evaluate_move(state, minimax_next_move) == agent.evaluate_move(state, alphabeta_next_move)
+
+
+        # On a small board, both algorithms search the complete game tree.
+        small_state = State([
+            [1, 1, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0],
+        ])
+        # On a small board, both algorithms should return the same score.
+        assert agent.minimax(small_state) == agent.alphabeta(small_state)
+        # On a small board, both algorithms should return the same move.
+        assert agent.next_move(small_state, "minimax") == agent.next_move(small_state, "alphabeta")
 
         # On a completely empty board algorithm should return None.
         assert agent.next_move(State([[0] * 5 for _ in range(5)])) is None

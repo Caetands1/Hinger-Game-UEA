@@ -35,7 +35,7 @@ class State():
         else:
             return False # INVALID CHARACTER ERROR 
 
-    def successor(self): # successors needs to take each active cell and return a new board with each possible move
+    def successors(self): # successors needs to take each active cell and return a new board with each possible move
         for row, col, cell in self.cells():
             if cell > 0:
                 successor_state = State(self.grid)
@@ -194,14 +194,14 @@ def tester():
     assert sorted(testerState.neighbours((0,0))) == [(0,1), (1,0), (1,1)], "Neighbours returned an incorrect result"
 
     """
-    Tests: successor()
-    - Tests to check successor is returning the correct number of State instances
+    Tests: successors()
+    - Tests to check successors is returning the correct number of State instances
     """
     testerState = State(sagrid)
-    s_list = list(testerState.successor())
+    s_list = list(testerState.successors())
 
-    assert len(s_list) == 11, "successor returned an invalid amount of instances"
-    assert testerState.grid == sagrid, "successor manipulated the grid"
+    assert len(s_list) == 11, "successors returned an invalid amount of instances"
+    assert testerState.grid == sagrid, "successors manipulated the grid"
 
     """
     Tests: numRegions()

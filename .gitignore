@@ -1,2 +1,9 @@
+# Ignore macOS system files.
 .DS_Store
-src/__pycache__/
+
+# Ignore Python's automatically generated cache files.
+__pycache__/
+*.py[cod]
+
+# Ignore the local virtual environment.
+.venv/

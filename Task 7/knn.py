@@ -1,10 +1,12 @@
+"""
+Hinger Project
+Coursework 001 for: CMP-5058A Artificial Intelligence
 
-# Group: B26
-# Student IDs:
-# 100457714
-# 100500854
-# 100464375
-# 100501057
+Task 6 - Exploratory data analysis (EDA)
+
+@author: B26 (100457714, 100500854, 100464375, 100501057)
+@date:   25/11/2026
+"""
 
 # Custom k-Nearest Neighbour (k-NN) classifier.
 # This implementation uses Python's standard library for its calculations.

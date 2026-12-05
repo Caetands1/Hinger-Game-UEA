@@ -1,10 +1,12 @@
-# Group: B26
-# Student IDs:
-# 100457714
-# 100500854
-# 100464375
-# 100501057
+"""
+Hinger Project
+Coursework 001 for: CMP-5058A Artificial Intelligence
 
+Task 6 - Exploratory data analysis (EDA)
+
+@author: B26 (100457714, 100500854, 100464375, 100501057)
+@date:   25/11/2026
+"""
 
 """
 This script checks for the availability of certain Python libraries and

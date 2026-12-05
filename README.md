@@ -1,5 +1,3 @@
-# AI-CW-UEA
-Artificial Intelligence Coursework 
 # CMP-6058A Artificial Intelligence, Assignment 001
  
 | Name | Student ID |
@@ -33,8 +31,7 @@ Hinger-Game-UEA-main/
 ├── src/                         Part 1: Hinger game
 │   ├── a1_state.py              Task 1: State class
 │   ├── a2_agent.py              Task 2: Agent class (minimax, alpha-beta)
-│   ├── a3_game.py               Task 3: play() game loop
-│   └── a3_advGame.py            Task 8: TODO
+│   └── a3_game.py               Task 3: play() game loop
 ├── Task456/                     Part 2: data collection and preparation
 │   ├── processed/               Task 4: 1,040 photos, one folder per student, then per letter
 │   ├── hand_landmarker.task     MediaPipe hand landmark model

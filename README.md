@@ -139,3 +139,4 @@ TODO: explain how to give a move, either by entering an image filename or by tak
  
 ## Use of generative AI
 - README.md Finalised using AI
+- Google MediaPipe Hand Landmarker, an off-the-shelf AI tool required by the coursework, was used to extract 21 hand landmarks (63 coordinates) from our ASL images

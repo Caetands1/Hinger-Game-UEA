@@ -137,4 +137,4 @@ TODO: explain how to give a move, either by entering an image filename or by tak
 ---
  
 ## Use of generative AI
-- README.md Created using AI
+- README.md Finalised using AI

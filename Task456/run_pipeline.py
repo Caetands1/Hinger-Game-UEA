@@ -1,7 +1,7 @@
 
 """
 Hinger Project
-Coursework 001 for: CMP-5058A Artificial Intelligence
+Coursework 001 for: CMP-6058A Artificial Intelligence
 
 Run hand-landmark extraction, cleaning, analysis and feature engineering.
 The starting input is prepared photographs inside processed/.

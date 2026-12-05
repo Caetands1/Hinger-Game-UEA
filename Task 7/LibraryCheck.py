@@ -1,8 +1,8 @@
 """
 Hinger Project
-Coursework 001 for: CMP-5058A Artificial Intelligence
+Coursework 001 for: CMP-6058A Artificial Intelligence
 
-Task 6 - Exploratory data analysis (EDA)
+Task 7 - Custom k-NN classifier
 
 @author: B26 (100457714, 100500854, 100464375, 100501057)
 @date:   25/11/2026

@@ -1,6 +1,6 @@
 # Hinger ASL Data Pipeline — Group B26
 
-CMP-5058A Artificial Intelligence, Coursework 001  
+CMP-6058A Artificial Intelligence, Coursework 001  
 Student IDs: 100457714, 100500854, 100464375, 100501057
 
 ## Setup

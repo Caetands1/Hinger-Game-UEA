@@ -35,7 +35,7 @@ class State():
         else:
             return False # INVALID CHARACTER ERROR 
 
-    def successors(self): # successors needs to take each active cell and return a new board with each possible move
+    def s(self): # successors needs to take each active cell and return a new board with each possible move
         for row, col, cell in self.cells():
             if cell > 0:
                 successor_state = State(self.grid)
@@ -107,13 +107,13 @@ class State():
                 cost += 1
         return cost 
 
-    def successorsWithMoves(self):
+    def sWithMoves(self):
         for row, col, cell in self.cells():
             if cell > 0:
                 letter = self.coordsToLetter(row,col)
-                successor_state = State(self.grid)
-                successor_state.move(self.coordsToLetter(row,col))
-                yield letter, successor_state     
+                _state = State(self.grid)
+                _state.move(self.coordsToLetter(row,col))
+                yield letter, _state     
 
     def is_terminal(self):
         '''
@@ -156,8 +156,7 @@ def tester():
     """
     sa = State(sagrid)
     print(sa)
-    for letter, state in sa.successorWithMoves():
-        print(f"{letter}\n{state}")
+
     """
     Tests: move() 
     - Tests to check the function is working as intended disallowing certain moves
@@ -195,14 +194,14 @@ def tester():
     assert sorted(testerState.neighbours((0,0))) == [(0,1), (1,0), (1,1)], "Neighbours returned an incorrect result"
 
     """
-    Tests: successors()
-    - Tests to check successors is returning the correct number of State instances
+    Tests: s()
+    - Tests to check s is returning the correct number of State instances
     """
     testerState = State(sagrid)
-    successors_list = list(testerState.successors())
+    s_list = list(testerState.s())
 
-    assert len(successors_list) == 11, "Successors returned an invalid amount of instances"
-    assert testerState.grid == sagrid, "Successors manipulated the grid"
+    assert len(s_list) == 11, "s returned an invalid amount of instances"
+    assert testerState.grid == sagrid, "s manipulated the grid"
 
     """
     Tests: numRegions()
